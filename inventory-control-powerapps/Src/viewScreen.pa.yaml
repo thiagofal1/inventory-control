@@ -1,0 +1,770 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  viewScreen:
+    Properties:
+      BackgroundImage: =VIEWPAGE
+      Fill: =RGBA(244, 246, 248, 1)
+      ImagePosition: =ImagePosition.Fill
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: |-
+        =Refresh(LISTA_PRODUTOS_DEMO);
+        Refresh(MOVIMENTACAO_ESTOQUE_DEMO);
+
+        ClearCollect(
+            colProdutosAtivos,
+            Filter(
+                'LISTA DE PRODUTOS',
+                ATIVO = true || IsBlank(ATIVO)
+            )
+        );
+
+        ClearCollect(
+            colMovimentacoesDash,
+            'MOVIMENTAÇÃO ESTOQUE'
+        )
+    Children:
+      - contKPI:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =141
+            Width: =1365
+            X: =1
+            Y: =116
+          Children:
+            - lblKpiCritico:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(214, 40, 40, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Size: =32
+                  Text: |-
+                    =CountRows(
+                        Filter(
+                            colProdutosAtivos,
+                            QTND <= 'ESTOQUE MINIMO'
+                        )
+                    )
+                  X: =1093
+                  Y: =64
+            - lblKpiEscritorio:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(10, 187, 152, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Size: =32
+                  Text: =CountRows(colProdutosAtivos)
+                  X: =118
+                  Y: =64
+            - lblKpiAlimentacao:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(10, 187, 152, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Size: =32
+                  Text: |-
+                    =CountRows(
+                        Filter(
+                            colProdutosAtivos,
+                            Upper(Trim(CATEGORIA.Value)) = "ALIMENTAÇÃO"
+                        )
+                    )
+                  X: =770
+                  Y: =64
+            - lblKpiTotalProdutos:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(10, 187, 152, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Size: =32
+                  Text: |-
+                    =CountRows(
+                        Filter(
+                            colProdutosAtivos,
+                            Upper(Trim(CATEGORIA.Value)) = "ESCRITÓRIO"
+                        )
+                    )
+                  X: =444
+                  Y: =64
+            - lblKpiCritico_1:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Size: =20
+                  Text: ="Estoque Crítico"
+                  Width: =192
+                  X: =1072
+                  Y: =24
+            - lblKpiTotalProdutos_1:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Size: =20
+                  Text: ="Total de Produtos"
+                  Width: =237
+                  X: =75
+                  Y: =24
+            - lblKpiAlimentacao_1:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Size: =20
+                  Text: ="Alimentícios"
+                  Width: =176
+                  X: =757
+                  Y: =24
+            - lblKpiEscritorio_1:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Size: =20
+                  Text: ="Escritório"
+                  X: =444
+                  Y: =24
+      - Gallery1:
+          Control: Gallery@2.15.0
+          Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+          Properties:
+            BorderColor: =RGBA(245, 245, 245, 1)
+            Height: =372
+            Items: |-
+              =FirstN(
+                  SortByColumns(
+                      colProdutosAtivos,
+                      "QTND",
+                      SortOrder.Ascending
+                  ),
+                  6
+              )
+            TemplateSize: =59
+            Width: =828
+            X: =42
+            Y: =312
+          Children:
+            - Title1:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: |-
+                    =If(
+                        ThisItem.QTND <= ThisItem.'ESTOQUE MINIMO',
+                        RGBA(214, 40, 40, 1),
+                        RGBA(50, 49, 48, 1)
+                    )
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  Font: =Font.'Lato Light'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =Self.Size * 1.8
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =12
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =14
+                  Text: =ThisItem.'PRODUTO (PRODUTO0)'
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =Parent.TemplateWidth - 173
+                  X: =4
+            - Subtitle1:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: =RGBA(96, 94, 92, 1)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  Font: =Font.'Lato Light'
+                  FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                  Height: =Self.Size * 1.8
+                  OnSelect: =Select(Parent)
+                  PaddingBottom: =0
+                  PaddingLeft: =12
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =12
+                  Text: |-
+                    =ThisItem.CATEGORIA.Value &
+                    " | Qtd: " &
+                    Text(ThisItem.QTND, "[$-pt-BR]#,##0") &
+                    " " &
+                    ThisItem.'UNIDADE DE MEDIDA'.Value &
+                    " | Atualizado em: " &
+                    Text(ThisItem.'ULTIMA ATUALIZAÇÃO', "[$-pt-BR]dd/mm/yyyy")
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =Title1.Width
+                  X: =4
+                  Y: =25
+            - Rectangle1:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Fill: |-
+                    =If(
+                        ThisItem.QTND <= ThisItem.'ESTOQUE MINIMO',
+                        RGBA(214, 40, 40, 1),
+                        RGBA(50, 49, 48, 1)
+                    )
+                  Height: =Parent.TemplateHeight
+                  OnSelect: =Select(Parent)
+                  Visible: =ThisItem.QTND <=ThisItem.'ESTOQUE MINIMO'
+                  Width: =4
+      - txtTitleView:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            Default: |-
+              ="Atualização de 
+              Estoque"
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Lato Light'
+            FontWeight: =FontWeight.Bold
+            Height: =54
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(50, 49, 48, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedBorderColor: =RGBA(0, 120, 212, 1)
+            PressedColor: =RGBA(50, 49, 48, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Size: =32
+            Width: =571
+            X: =42
+            Y: =7
+      - txtInfoView:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            Default: ="Atualizar dados de itens"
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            Fill: =RGBA(0, 0, 0, 0)
+            Font: =Font.'Lato Light'
+            FontWeight: =FontWeight.Bold
+            Height: =54
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(50, 49, 48, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedBorderColor: =RGBA(0, 120, 212, 1)
+            PressedColor: =RGBA(50, 49, 48, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Size: =16
+            Width: =601
+            X: =42
+            Y: =48
+      - icoHome:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(245, 245, 245, 1)
+            DisabledColor: =RGBA(225, 223, 221, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Height: =60
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =RGBA(230, 230, 230, 1)
+            HoverFill: =RGBA(0, 0, 0, 0)
+            Icon: =Icon.Home
+            OnSelect: =Navigate(homeScreen,ScreenTransition.Fade)
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =RGBA(16, 110, 190, 1)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Width: =65
+            X: =1290
+            Y: =7
+      - icoUpdate:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(245, 245, 245, 1)
+            DisabledColor: =RGBA(225, 223, 221, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Height: =60
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =RGBA(230, 230, 230, 1)
+            HoverFill: =RGBA(0, 0, 0, 0)
+            Icon: =Icon.Edit
+            OnSelect: =Navigate(updateScreen,ScreenTransition.Fade)
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =RGBA(16, 110, 190, 1)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Width: =65
+            X: =1194
+            Y: =8
+      - icoRegister:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(245, 245, 245, 1)
+            DisabledColor: =RGBA(225, 223, 221, 1)
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Height: =60
+            HoverBorderColor: =RGBA(0, 0, 0, 0)
+            HoverColor: =RGBA(230, 230, 230, 1)
+            HoverFill: =RGBA(0, 0, 0, 0)
+            Icon: =Icon.Add
+            OnSelect: =Navigate(registerScreen, ScreenTransition.Fade)
+            PressedBorderColor: =RGBA(0, 0, 0, 0)
+            PressedColor: =RGBA(16, 110, 190, 1)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Width: =65
+            X: =1099
+            Y: =8
+      - contPercent:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =162
+            Width: =439
+            X: =888
+            Y: =302
+          Children:
+            - lblIndicadorAlimenticios:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(102, 102, 102, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  Height: =30
+                  Text: ="Alimentícios"
+                  Width: =220
+                  X: =60
+                  Y: =84
+            - lblPercAlimenticios:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(102, 102, 102, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  Height: =30
+                  Text: |-
+                    =With(
+                        {
+                            _total: Max(
+                                1,
+                                CountRows(colProdutosAtivos)
+                            ),
+                            _qtd: CountRows(
+                                Filter(
+                                    colProdutosAtivos,
+                                    Upper(Trim(CATEGORIA.Value)) = "ALIMENTAÇÃO"
+                                )
+                            )
+                        },
+                        Text(
+                            Round(
+                                (_qtd / _total) * 100,
+                                0
+                            ),
+                            "[$-pt-BR]0"
+                        ) & "%"
+                    )
+                  Width: =70
+                  X: =300
+                  Y: =84
+            - rectBarAlimenticiosBg:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledFill: =RGBA(161, 159, 157, 1)
+                  Fill: =RGBA(229, 231, 235, 1)
+                  FocusedBorderThickness: =4
+                  Height: =14
+                  HoverFill: =RGBA(0, 120, 212, 1)
+                  PressedFill: =RGBA(0, 120, 212, 1)
+                  Width: =300
+                  X: =60
+                  Y: =116
+            - rectBarAlimenticios:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledFill: =RGBA(161, 159, 157, 1)
+                  Fill: =RGBA(245, 179, 39, 1)
+                  FocusedBorderThickness: =4
+                  Height: =14
+                  HoverFill: =RGBA(0, 120, 212, 1)
+                  PressedFill: =RGBA(0, 120, 212, 1)
+                  Width: |-
+                    =300 *
+                    (
+                        CountRows(
+                            Filter(
+                                colProdutosAtivos,
+                                Upper(Trim(CATEGORIA.Value)) = "ALIMENTAÇÃO"
+                            )
+                        )
+                        /
+                        Max(
+                            1,
+                            CountRows(colProdutosAtivos)
+                        )
+                    )
+                  X: =60
+                  Y: =116
+            - lblIndicadorEscritorio:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(102, 102, 102, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  Height: =30
+                  Text: ="Escritório"
+                  Width: =220
+                  X: =60
+                  Y: =20
+            - lblPercentualEscritorio:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Right
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(102, 102, 102, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Segoe UI'
+                  Height: =30
+                  Text: |-
+                    =With(
+                        {
+                            _total: Max(
+                                1,
+                                CountRows(colProdutosAtivos)
+                            ),
+                            _qtd: CountRows(
+                                Filter(
+                                    colProdutosAtivos,
+                                    Upper(Trim(CATEGORIA.Value)) = "ESCRITÓRIO"
+                                )
+                            )
+                        },
+                        Text(
+                            Round(
+                                (_qtd / _total) * 100,
+                                0
+                            ),
+                            "[$-pt-BR]0"
+                        ) & "%"
+                    )
+                  Width: =70
+                  X: =300
+                  Y: =20
+            - rectBarEscritorioBg:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledFill: =RGBA(161, 159, 157, 1)
+                  Fill: =RGBA(229, 231, 235, 1)
+                  FocusedBorderThickness: =4
+                  Height: =14
+                  HoverFill: =RGBA(0, 120, 212, 1)
+                  PressedFill: =RGBA(0, 120, 212, 1)
+                  Width: =300
+                  X: =60
+                  Y: =55
+            - rectBarEscritorio:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  DisabledFill: =RGBA(161, 159, 157, 1)
+                  Fill: =RGBA(245, 179, 39, 1)
+                  FocusedBorderThickness: =4
+                  Height: =14
+                  HoverFill: =RGBA(0, 120, 212, 1)
+                  PressedFill: =RGBA(0, 120, 212, 1)
+                  Width: |-
+                    =300 *
+                    (
+                        CountRows(
+                            Filter(
+                                colProdutosAtivos,
+                                Upper(Trim(CATEGORIA.Value)) = "ESCRITÓRIO"
+                            )
+                        )
+                        /
+                        Max(
+                            1,
+                            CountRows(colProdutosAtivos)
+                        )
+                    )
+                  X: =60
+                  Y: =55
+      - contMinicards:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Height: =262
+            Width: =439
+            X: =888
+            Y: =464
+          Children:
+            - lblConsumoMensal:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Height: =35
+                  Text: |-
+                    =Text(
+                        Sum(
+                            Filter(
+                                colMovimentacoesDash,
+                                DIFEREN_x00c7_A < 0 &&
+                                Month('DATA ATUALIZAÇÃO') = Month(Today()) &&
+                                Year('DATA ATUALIZAÇÃO') = Year(Today())
+                            ),
+                            Abs(DIFEREN_x00c7_A)
+                        ),
+                        "[$-pt-BR]#,##0"
+                    ) & " unidades"
+                  Width: =300
+                  X: =64
+                  Y: =125
+            - lblTitleConsumoMensal:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(0, 122, 120, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Height: =35
+                  Text: ="Consumo Médio Mensal"
+                  Width: =300
+                  X: =64
+                  Y: =101
+            - lblUltimaAtualizacaoDashboard:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Height: =35
+                  Text: |-
+                    =With(
+                        {
+                            _ultimo: First(
+                                SortByColumns(
+                                    colProdutosAtivos,
+                                    "ULTIMAATUALIZA_x00c7__x00c3_O",
+                                    SortOrder.Descending
+                                )
+                            )
+                        },
+                        If(
+                            IsBlank(_ultimo),
+                            "-",
+                            Text(
+                                _ultimo.'ULTIMA ATUALIZAÇÃO',
+                                "[$-pt-BR]dd/mm/yyyy"
+                            )
+                        )
+                    )
+                  Width: =300
+                  X: =64
+                  Y: =213
+            - lblTitleUltimaAtualizacao:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(0, 122, 120, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Height: =35
+                  Text: ="Última Atualização"
+                  Width: =300
+                  X: =64
+                  Y: =187
+            - lblResponsável:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Height: =35
+                  Text: |-
+                    =With(
+                        {
+                            _ultimo: First(
+                                SortByColumns(
+                                    colProdutosAtivos,
+                                    "ULTIMAATUALIZA_x00c7__x00c3_O",
+                                    SortOrder.Descending
+                                )
+                            )
+                        },
+                        If(
+                            IsBlank(_ultimo),
+                            "-",
+                            _ultimo.RESPONSÁVEL.DisplayName
+                        )
+                    )
+                  Width: =300
+                  X: =64
+                  Y: =40
+            - lblTitleResponsavel:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =2
+                  Color: =RGBA(0, 122, 120, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  FocusedBorderThickness: =4
+                  Font: =Font.'Lato Light'
+                  FontWeight: =FontWeight.Bold
+                  Height: =35
+                  Text: ="Responsável"
+                  Width: =300
+                  X: =64
+                  Y: =16

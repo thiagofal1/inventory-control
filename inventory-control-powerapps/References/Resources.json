@@ -1,0 +1,64 @@
+{
+  "Resources": [
+    {
+      "Name": "CADASTROPAGE",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "573c589b-0772-4100-9500-8d06882d408b.jpg",
+      "Path": "Assets\\Images\\573c589b-0772-4100-9500-8d06882d408b.jpg",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil109wus.blob.core.windows.net/2845d08b-5bac-4e3d-a76c-81e372884e39-1/resource/NTczYzU4OWItMDc3Mi00MTAwLTk1MDAtOGQwNjg4MmQ0MDhi.jpg?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-08-12T17%3A34%3A21Z&ske=2026-08-13T17%3A49%3A21Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-08-13T17%3A49%3A21Z&sr=b&sp=r&sig=4M2B%2BYh6S2xqr4Q59JeG98CXyyal0I9%2BaEM%2BhllGjZU%3D"
+    },
+    {
+      "Name": "HOMEPAGE",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "f637a0ad-ebc5-4129-bea5-6d9332ea2b75.jpg",
+      "Path": "Assets\\Images\\f637a0ad-ebc5-4129-bea5-6d9332ea2b75.jpg",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil109wus.blob.core.windows.net/2845d08b-5bac-4e3d-a76c-81e372884e39-1/resource/ZjYzN2EwYWQtZWJjNS00MTI5LWJlYTUtNmQ5MzMyZWEyYjc1.jpg?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-08-12T17%3A34%3A21Z&ske=2026-08-13T17%3A49%3A21Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-08-13T17%3A49%3A21Z&sr=b&sp=r&sig=sd7MaYp1SUji60raxTYfDDWvTlIpF0EXtncslJa1Iak%3D"
+    },
+    {
+      "Name": "UPDATEPAGE",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "fb8dc7f0-af48-4af4-b6bb-0449bffd3755.jpg",
+      "Path": "Assets\\Images\\fb8dc7f0-af48-4af4-b6bb-0449bffd3755.jpg",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil109wus.blob.core.windows.net/2845d08b-5bac-4e3d-a76c-81e372884e39-1/resource/ZmI4ZGM3ZjAtYWY0OC00YWY0LWI2YmItMDQ0OWJmZmQzNzU1.jpg?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-08-12T17%3A34%3A21Z&ske=2026-08-13T17%3A49%3A21Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-08-13T17%3A49%3A21Z&sr=b&sp=r&sig=DShQAC%2BYOmt0KQXseRrpFJNaSexOLLVrmB2x388H32M%3D"
+    },
+    {
+      "Name": "VIEWPAGE",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "b2ddbebb-20ce-4f40-aeda-32919c213074.jpg",
+      "Path": "Assets\\Images\\b2ddbebb-20ce-4f40-aeda-32919c213074.jpg",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil109wus.blob.core.windows.net/2845d08b-5bac-4e3d-a76c-81e372884e39-1/resource/YjJkZGJlYmItMjBjZS00ZjQwLWFlZGEtMzI5MTljMjEzMDc0.jpg?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-08-12T17%3A34%3A21Z&ske=2026-08-13T17%3A49%3A21Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-08-13T17%3A49%3A21Z&sr=b&sp=r&sig=aX9ovs6llseJTSzjyWzCZu8iyZValAFU7oeccoae1dU%3D"
+    },
+    {
+      "Name": "SampleImage",
+      "Schema": "i",
+      "IsSampleData": true,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "/ctrllib/image/images/SampleImage.svg",
+      "Path": "/ctrllib/image/images/SampleImage.svg",
+      "Content": "Image",
+      "ResourceKind": "Uri",
+      "RootPath": "ms-appx:///ctrllib/image/images/SampleImage.svg"
+    }
+  ]
+}
