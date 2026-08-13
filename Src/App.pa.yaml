@@ -9,3 +9,7 @@
 App:
   Properties:
     Theme: =PowerAppsTheme
+    # Telas implementadas: Home, Register, Update, View
+    # Versão: 2.0
+    # Última atualização: 2026-08-13
+    ScreenCount: 4
