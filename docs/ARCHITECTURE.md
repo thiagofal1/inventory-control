@@ -27,6 +27,11 @@ Este Canvas App segue uma arquitetura modular com separação clara entre camada
 
 ## 🎯 Componentes Principais
 
+### Atualizado em: 2026-08-13
+- Revisão completa da arquitetura
+- Melhoria na documentação de camadas
+- Padrões de integração atualizados
+
 ### 1. **Camada de Apresentação**
 
 Cada tela representa uma seção funcional:
