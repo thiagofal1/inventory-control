@@ -31,6 +31,8 @@ Este é um projeto de portfólio que exemplifica:
 
 ## 🏗️ Estrutura do Projeto
 
+**Última atualização: 2026-08-13** ✅
+
 ```
 inventory-control-powerapps/
 ├── Src/                      # Código-fonte (telas em YAML/Power Fx)
@@ -143,7 +145,7 @@ Este projeto é fornecido como exemplo educacional e de portfólio.
 
 ## 👤 Autor
 
-Projeto de demonstração - Portfólio de Power Apps & Power Platform
+Thiago Alencar - thigasfal1
 
 ---
 
