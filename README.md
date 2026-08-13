@@ -145,7 +145,7 @@ Este projeto é fornecido como exemplo educacional e de portfólio.
 
 ## 👤 Autor
 
-Thiago Alencar - thigasfal1
+Thiago Alencar - thigasfal
 
 ---
 
