@@ -23,14 +23,14 @@ Este documento fornece instruções passo a passo para configurar, adaptar e faz
 ### Passo 1: Clonar/Baixar o Repositório
 
 ```bash
-git clone https://github.com/seu-usuario/inventory-control-powerapps.git
-cd inventory-control-powerapps
+git clone https://github.com/thiagofal1/inventory-control.git
+cd inventory-control
 ```
 
 ### Passo 2: Examinar Estrutura
 
 ```
-inventory-control-powerapps/
+inventory-control/
 ├── Src/               # Código-fonte das telas (YAML)
 ├── Assets/            # Recursos visuais
 ├── Controls/          # Componentes customizados
